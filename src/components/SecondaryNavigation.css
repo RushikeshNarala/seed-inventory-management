@@ -1,0 +1,215 @@
+.secondary-navbar {
+  background: linear-gradient(135deg, #4a7c59 0%, #2d5a27 100%);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  position: fixed;
+  top: 64px; /* Position directly below the main header (no gap) */
+  left: 0;
+  right: 0;
+  z-index: 999; /* Higher than main nav but lower than modals */
+  height: 60px; /* Fixed height for consistency */
+}
+
+.secondary-nav-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 60px; /* Fixed height for consistency */
+}
+
+.secondary-nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: white;
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+.secondary-nav-brand i {
+  font-size: 1.2rem;
+}
+
+.secondary-nav-menu {
+  display: flex;
+  align-items: center;
+}
+
+.secondary-nav-list {
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: 0.5rem;
+}
+
+.secondary-nav-list li {
+  position: relative;
+}
+
+.secondary-nav-link {
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.9);
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.secondary-nav-link:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+  transform: translateY(-1px);
+}
+
+.secondary-nav-link i {
+  font-size: 1rem;
+}
+
+.secondary-nav-list li.active .secondary-nav-link {
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  font-weight: 600;
+}
+
+.secondary-nav-list li.active .secondary-nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 20px;
+  height: 3px;
+  background: #ffd700;
+  border-radius: 2px;
+}
+
+/* Mobile Menu Toggle */
+.secondary-mobile-menu-toggle {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+  padding: 0.5rem;
+}
+
+.secondary-hamburger {
+  width: 25px;
+  height: 3px;
+  background: white;
+  margin: 3px 0;
+  transition: 0.3s;
+  border-radius: 2px;
+}
+
+.secondary-hamburger.active:nth-child(1) {
+  transform: rotate(-45deg) translate(-5px, 6px);
+}
+
+.secondary-hamburger.active:nth-child(2) {
+  opacity: 0;
+}
+
+.secondary-hamburger.active:nth-child(3) {
+  transform: rotate(45deg) translate(-5px, -6px);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .secondary-navbar {
+    top: 60px; /* Adjust for smaller main nav on mobile (no gap) */
+  }
+
+  .secondary-nav-container {
+    padding: 0 1rem;
+  }
+
+  .secondary-nav-menu {
+    position: fixed;
+    top: 120px; /* Position below both nav bars on mobile (no gap) */
+    left: -100%;
+    width: 100%;
+    height: calc(100vh - 120px);
+    background: linear-gradient(135deg, #4a7c59 0%, #2d5a27 100%);
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    padding: 2rem 0;
+    transition: left 0.3s ease;
+    overflow-y: auto;
+  }
+
+  .secondary-nav-menu.active {
+    left: 0;
+  }
+
+  .secondary-nav-list {
+    flex-direction: column;
+    width: 100%;
+    gap: 0;
+  }
+
+  .secondary-nav-list li {
+    width: 100%;
+  }
+
+  .secondary-nav-link {
+    width: 100%;
+    justify-content: center;
+    padding: 1rem;
+    border-radius: 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .secondary-nav-link:hover {
+    background: rgba(255, 255, 255, 0.15);
+  }
+
+  .secondary-nav-list li.active .secondary-nav-link::after {
+    display: none;
+  }
+
+  .secondary-nav-list li.active .secondary-nav-link {
+    background: rgba(255, 255, 255, 0.25);
+    border-left: 4px solid #ffd700;
+  }
+
+  .secondary-mobile-menu-toggle {
+    display: flex;
+  }
+
+  .secondary-nav-brand {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .secondary-navbar {
+    top: 55px; /* Further adjust for very small screens (no gap) */
+  }
+
+  .secondary-nav-container {
+    padding: 0 0.5rem;
+  }
+
+  .secondary-nav-brand span {
+    display: none;
+  }
+
+  .secondary-nav-link span {
+    font-size: 0.85rem;
+  }
+
+  .secondary-nav-menu {
+    top: 115px; /* Adjust mobile menu position (no gap) */
+    height: calc(100vh - 115px);
+  }
+}

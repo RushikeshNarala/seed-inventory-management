@@ -1,0 +1,311 @@
+.process-page {
+  /* Removed padding-top as it's now handled by main-content margin-top */
+}
+
+/* Process Overview */
+.process-overview {
+  padding: 4rem 0;
+  background: #f8f9fa;
+  text-align: center;
+}
+
+.overview-content h2 {
+  font-size: 2.5rem;
+  color: #2d5a27;
+  margin-bottom: 1rem;
+}
+
+.overview-content p {
+  font-size: 1.2rem;
+  color: #666;
+  max-width: 600px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+/* Process Steps Detailed */
+.process-steps-detailed {
+  padding: 4rem 0;
+}
+
+.step-item {
+  margin-bottom: 3rem;
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+.step-content {
+  padding: 2.5rem;
+}
+
+.step-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.step-number {
+  width: 60px;
+  height: 60px;
+  background: linear-gradient(135deg, #4a7c59 0%, #2d5a27 100%);
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-right: 1.5rem;
+  flex-shrink: 0;
+}
+
+.step-header h3 {
+  font-size: 1.8rem;
+  color: #2d5a27;
+  margin: 0;
+}
+
+.step-icon {
+  width: 50px;
+  height: 50px;
+  background: #4a7c59;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: auto;
+}
+
+.step-icon i {
+  font-size: 1.5rem;
+  color: white;
+}
+
+.step-content > p {
+  font-size: 1.1rem;
+  color: #666;
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+}
+
+.step-details h4 {
+  font-size: 1.2rem;
+  color: #2d5a27;
+  margin-bottom: 1rem;
+}
+
+.step-details ul {
+  list-style: none;
+  padding: 0;
+  margin-bottom: 1.5rem;
+}
+
+.step-details li {
+  padding: 0.5rem 0;
+  color: #666;
+  position: relative;
+  padding-left: 1.5rem;
+}
+
+.step-details li::before {
+  content: '•';
+  position: absolute;
+  left: 0;
+  color: #4a7c59;
+  font-weight: bold;
+  font-size: 1.2rem;
+}
+
+.step-timeline {
+  background: #f8f9fa;
+  padding: 1rem;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.timeline-label {
+  font-weight: 600;
+  color: #4a7c59;
+}
+
+/* Process Benefits */
+.process-benefits {
+  padding: 4rem 0;
+  background: #f8f9fa;
+}
+
+.process-benefits h2 {
+  text-align: center;
+  font-size: 2.5rem;
+  color: #2d5a27;
+  margin-bottom: 3rem;
+}
+
+.benefits-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+}
+
+.benefit-card {
+  background: white;
+  padding: 2rem;
+  border-radius: 15px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  transition: transform 0.3s ease;
+}
+
+.benefit-card:hover {
+  transform: translateY(-5px);
+}
+
+.benefit-icon {
+  width: 80px;
+  height: 80px;
+  background: linear-gradient(135deg, #4a7c59 0%, #2d5a27 100%);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1.5rem;
+}
+
+.benefit-icon i {
+  font-size: 2rem;
+  color: white;
+}
+
+.benefit-card h3 {
+  font-size: 1.3rem;
+  color: #2d5a27;
+  margin-bottom: 1rem;
+}
+
+.benefit-card p {
+  color: #666;
+  line-height: 1.6;
+}
+
+/* Process Timeline */
+.process-timeline {
+  padding: 4rem 0;
+}
+
+.process-timeline h2 {
+  text-align: center;
+  font-size: 2.5rem;
+  color: #2d5a27;
+  margin-bottom: 3rem;
+}
+
+.timeline-visual {
+  max-width: 1000px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.timeline-visual::before {
+  content: '';
+  position: absolute;
+  top: 50px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: #4a7c59;
+  z-index: 1;
+}
+
+.timeline-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 2rem;
+  position: relative;
+  z-index: 2;
+}
+
+.timeline-marker {
+  background: linear-gradient(135deg, #4a7c59 0%, #2d5a27 100%);
+  color: white;
+  padding: 1rem 1.5rem;
+  border-radius: 25px;
+  font-weight: 700;
+  font-size: 1rem;
+  margin-right: 2rem;
+  flex-shrink: 0;
+  position: relative;
+}
+
+.timeline-marker::after {
+  content: '';
+  position: absolute;
+  right: -10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 0;
+  height: 0;
+  border-left: 10px solid #2d5a27;
+  border-top: 10px solid transparent;
+  border-bottom: 10px solid transparent;
+}
+
+.timeline-content {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 10px;
+  box-shadow: 0 3px 15px rgba(0, 0, 0, 0.1);
+  flex: 1;
+}
+
+.timeline-content h4 {
+  font-size: 1.2rem;
+  color: #2d5a27;
+  margin-bottom: 0.5rem;
+}
+
+.timeline-content p {
+  color: #666;
+  line-height: 1.6;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .step-header {
+    flex-direction: column;
+    text-align: center;
+    gap: 1rem;
+  }
+
+  .step-number {
+    margin-right: 0;
+  }
+
+  .step-icon {
+    margin-left: 0;
+  }
+
+  .benefits-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .timeline-visual::before {
+    display: none;
+  }
+
+  .timeline-item {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .timeline-marker {
+    margin-right: 0;
+    margin-bottom: 1rem;
+  }
+
+  .timeline-marker::after {
+    display: none;
+  }
+}
+
