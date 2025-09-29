@@ -56,37 +56,6 @@ function AdminPanel({ user }) {
     }
   };
 
-  // Refresh purchases data when component mounts or when purchases change
-  useEffect(() => {
-    const refreshData = () => {
-      const savedPurchases = localStorage.getItem('seedPurchases');
-      if (savedPurchases) {
-        const parsedPurchases = JSON.parse(savedPurchases);
-        setAllPurchases(parsedPurchases);
-        console.log('Admin Panel: Refreshed purchases data:', parsedPurchases.length, 'items');
-      }
-    };
-
-    // Initial refresh
-    refreshData();
-
-    // Set up interval for regular refresh
-    const interval = setInterval(refreshData, 3000); // Check every 3 seconds
-
-    // Also listen for storage events (when data changes in other tabs)
-    const handleStorageChange = (e) => {
-      if (e.key === 'seedPurchases') {
-        refreshData();
-      }
-    };
-
-    window.addEventListener('storage', handleStorageChange);
-
-    return () => {
-      clearInterval(interval);
-      window.removeEventListener('storage', handleStorageChange);
-    };
-  }, []);
 
   // Filter purchases based on criteria
   const filteredPurchases = allPurchases.filter(purchase => {
@@ -228,23 +197,32 @@ function AdminPanel({ user }) {
     }
   };
 
-  const toggleUserStatus = (username) => {
-    if (username === 'admin') {
+  const toggleUserStatus = async (userId) => {
+    if (userId === 1) { // Admin user ID
       setMessage({ text: 'Cannot deactivate admin user.', type: 'error' });
       return;
     }
 
-    const updatedUsers = users.map(u => 
-      u.username === username ? { ...u, isActive: !u.isActive } : u
-    );
-    setUsers(updatedUsers);
-    localStorage.setItem('systemUsers', JSON.stringify(updatedUsers));
+    try {
+      const user = users.find(u => u.id === userId);
+      const response = await apiService.updateUser(userId, {
+        isActive: !user.isActive
+      });
+      
+      if (response.success) {
+        setMessage({ 
+          text: `User "${user.username}" ${user.isActive ? 'deactivated' : 'activated'} successfully!`, 
+          type: 'success' 
+        });
+        await loadUsers(); // Reload users
+      } else {
+        setMessage({ text: response.message || 'Failed to update user', type: 'error' });
+      }
+    } catch (error) {
+      console.error('Error updating user:', error);
+      setMessage({ text: 'Failed to update user', type: 'error' });
+    }
     
-    const user = users.find(u => u.username === username);
-    setMessage({ 
-      text: `User "${username}" ${user.isActive ? 'deactivated' : 'activated'} successfully!`, 
-      type: 'success' 
-    });
     setTimeout(() => setMessage({ text: '', type: '' }), 5000);
   };
 
@@ -266,7 +244,7 @@ function AdminPanel({ user }) {
   const getTotalValueByUser = (username) => {
     return allPurchases
       .filter(p => p.addedBy === username)
-      .reduce((sum, p) => sum + p.totalAmount, 0);
+      .reduce((sum, p) => sum + (p.totalAmount || 0), 0);
   };
 
   return (

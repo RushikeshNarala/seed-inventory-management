@@ -40,7 +40,6 @@ function App() {
 
   // Scroll to top when page changes
   useEffect(() => {
-    console.log('Page changed to:', currentPage);
     window.scrollTo({
       top: 0,
       left: 0,
